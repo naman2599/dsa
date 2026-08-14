@@ -1,0 +1,17 @@
+How to recognize it:
+Look for these signals in the problem statement:
+
+1. Words like "contiguous subarray" or "substring"
+    (not subsequence — sliding window doesn't work on non-contiguous)
+2. A condition tied to the window: "at most K distinct," "sum ≤ target,"
+    "no repeating characters," "longest/shortest/smallest window satisfying X"
+3. The brute force is O(n²) (checking every subarray) — sliding window turns it into O(n)
+
+
+How to solve it — the general template:
+
+1. Two pointers l and r, both start at 0. r expands the window every iteration.
+2. Update your window "state" (a map, a running sum, a count) when s[r] enters.
+3. While the window violates the condition, shrink from the left: update state as s[l] leaves, then l++.
+4. After shrinking (window is valid again), update your answer — usually max(ans, r-l+1) for longest, or min(ans, r-l+1) for shortest.
+    r++, repeat.
